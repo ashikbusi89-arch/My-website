@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web Tech — Ashik Rahman</title>
+<meta name="claude:search" content="A dark, magenta-glow portfolio website for a freelance UI/UX web designer. Visitors scroll through a hero, a moving gallery of website projects, an about section with stats, a comparison of design approaches, an FAQ accordion and a contact form. It resembles a Framer agency portfolio template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;800&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident freelance studio, dark and glowing, from the Figma file.
+   IDEA: a night-lit showcase wall of client websites.
+   PICTURE: hero photo + endless rows of project screenshots.
+   COLOUR and TYPE: #050005 ground, magenta #ea00ee / #f19afe glows; Avenir (Figtree fallback) + Geist.
+   LAYOUT: 1280 frame, 1120 content, 80px gutters, as designed. */
+:root{--bg:#050005;--ink:#fff;--pink:#f19afe;--mute:#b4b4b4;--line:#ffffff1a;--av:"Avenir Next","Avenir","Figtree",system-ui,sans-serif;--geist:"Geist",system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--av);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block}a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 2*max(5vw,20px)));margin-inline:auto}
+.glow{position:absolute;pointer-events:none;width:1900px;height:1300px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.10),rgba(250,120,252,.16) 18%,rgba(234,0,238,.17) 38%,rgba(234,0,238,.06) 65%,transparent);z-index:0}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s,padding .4s;padding-top:32px}
+.nav.solid{background:#050005b3;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;gap:6.5px;align-items:center;font-weight:800;font-size:18px;text-transform:capitalize}
+.links{display:flex;gap:39px;align-items:center}
+.links a{font-size:14px;letter-spacing:.7px;text-transform:uppercase;color:#e9e9e9;position:relative}
+.links a:not(.cta)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--pink);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.links a:not(.cta):hover::after{transform:scaleX(1)}
+.links .cta{border:1px solid #cacaca;border-radius:6px;padding:12px 27px;text-transform:capitalize;font-weight:800;color:#dfdfdf;transition:background .3s,color .3s}
+.links .cta:hover{background:#fff;color:#000}
+.burger{display:none;background:none;border:1px solid #cacaca;border-radius:6px;color:#fff;width:44px;height:44px;font-size:18px}
+@media(max-width:900px){.burger{display:block}.links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:22px;padding:24px;background:#050005f2;display:none}.links.open{display:flex}}
+</style>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#home"><img src="img/i_logo.png" width="24" height="28" alt="">web tech</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <nav class="links" id="links">
+      <a href="#home">home</a><a href="#portfolio">portfolio</a><a href="#about">about</a><a href="#why">why me</a><a href="#faq">faq</a><a class="cta" href="#contact">contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<style>
+.hero{position:relative;padding-bottom:clamp(90px,12vw,180px)}
+.hero{z-index:0}.hero-media{position:relative;height:1035px;overflow:hidden;-webkit-mask:linear-gradient(#000 85%,#0000);mask:linear-gradient(#000 85%,#0000)}
+.hero-media{background:linear-gradient(90deg,#0000 0,#0000 50%,#0000 50%),linear-gradient(#000 0,#000 21%,#0c020b 29%,#230827 36%,#4c1455 43%,#73237f 51%,#90389c 58%,#9b4ea8 65%,#985098 72%,#7e3c8c 80%,#5c2066 87%,#3f1446 94%)}.hero-media>img{position:absolute;top:0;left:0;width:100%;min-width:1280px;height:1035px;max-width:none;object-fit:cover;object-position:50% 30%;filter:brightness(.8)}
+.hero-media .reel{position:absolute;left:50%;top:108px;width:min(760px,54vw);aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0a0410;border:1px solid #ffffff24;transform:translateX(-50%) perspective(1600px) rotateX(10deg);-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000);transform-origin:50% 0;box-shadow:0 -1px 0 #ffffff33 inset,0 30px 120px -20px #ea00ee59,0 0 80px #8405a440}
+.hero-media .reel video{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.9)}
+.hero-media .reel::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#0000 55%,#0a0410cc),radial-gradient(120% 80% at 50% 0,#0000 60%,#00000080)}
+@media(max-width:900px){.hero-media .reel{top:96px;width:calc(100% - 40px);border-radius:12px;transform:translateX(-50%) perspective(1200px) rotateX(8deg)}}
+.hero-media .soft{position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-backdrop-filter:blur(46px);backdrop-filter:blur(46px);-webkit-mask:linear-gradient(#0000 44%,#000 62%);mask:linear-gradient(#0000 44%,#000 62%)}
+@keyframes slowzoom{to{transform:scale(1)}}
+.hero-media .tone{position:absolute;left:0;right:0;bottom:0;height:32%;z-index:2;pointer-events:none;background:linear-gradient(#9b4ea800,#9b4ea8 45%,#7e3c8c);mix-blend-mode:color}
+.hero-media::before,.hero-media::after{content:"";position:absolute;left:-25%;right:-25%;top:36%;height:62%;pointer-events:none;mix-blend-mode:screen;will-change:transform}
+.hero-media::before{opacity:.45;background:radial-gradient(38% 46% at 28% 55%,#ea00ee59,transparent 72%),radial-gradient(34% 40% at 72% 48%,#f19afe3d,transparent 72%);animation:hwave 22s ease-in-out infinite alternate}
+.hero-media::after{opacity:.38;background:radial-gradient(45% 38% at 55% 68%,#8405a466,transparent 72%),radial-gradient(30% 36% at 15% 40%,#ba0ab740,transparent 72%);animation:hwave2 28s ease-in-out infinite alternate}
+@keyframes hwave{0%{transform:translate3d(-7%,0,0) scaleY(1)}50%{transform:translate3d(3%,-4%,0) scaleY(1.12)}100%{transform:translate3d(8%,2%,0) scaleY(.94)}}
+@keyframes hwave2{0%{transform:translate3d(7%,2%,0) scaleY(.95)}50%{transform:translate3d(-2%,-3%,0) scaleY(1.1)}100%{transform:translate3d(-8%,1%,0) scaleY(1)}}
+.hero-media .topshade{position:absolute;left:-11%;width:122%;top:-59px;height:192px;background:#000;border-radius:93px;filter:blur(55px)}
+.hero-media .vign{position:absolute;inset:0;mix-blend-mode:multiply;opacity:.63;background:radial-gradient(ellipse 50% 50% at 50% 50%,#d9d9d9 0,#6d6d6d 50%,#292929 81%,#000 100%)}
+.hero-media .fade{position:absolute;left:0;right:0;top:422px;height:350px;background:linear-gradient(to top,#000,#0000)}
+.hero-body{position:relative;margin-top:-536px;z-index:2}
+.hero-glow{position:absolute;left:-101px;right:-148px;top:44px;height:316px;pointer-events:none}
+.hero-glow>img{position:absolute;top:-101.96%;bottom:-92.97%;left:-22.1%;right:-22.1%;width:144.2%;height:294.93%}
+.badge{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:800;line-height:16px;letter-spacing:.4px}
+.badge .w{color:#c0c0c0;font-weight:400}.badge .g{color:#36ec1d}
+.hrow{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;margin-top:28px}
+.hrow h1{margin:0;font-weight:400;font-size:clamp(36px,4.3vw,54px);line-height:1.1;max-width:655px}
+.hside{width:390px;flex:none;display:flex;flex-direction:column;gap:24px}
+.hside p{margin:0;color:#e0e0e0;font-size:16px;line-height:24px}
+.btn-w{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#000;border-radius:37px;padding:11px 17px 11px 19px;font:600 12px/19.2px var(--geist);letter-spacing:.8px;align-self:flex-start;transition:transform .3s,box-shadow .3s}
+.btn-w:hover{transform:translateY(-2px);box-shadow:0 10px 30px #ea00ee66}.btn-w img{transition:transform .3s}.btn-w:hover img{transform:translateX(4px)}
+.worked{margin-top:10px}
+.worked .t{display:flex;gap:8px;align-items:center;padding-left:8px;font-size:12px;line-height:16px;letter-spacing:.4px;font-weight:800;text-transform:capitalize}
+.worked .ln{padding:13px 0;display:flex;flex-direction:column;gap:20px;max-width:502px}
+.worked .hr{display:block;height:1px;background:linear-gradient(90deg,#fff,#ffffff40)}
+.brands{overflow:hidden;opacity:.88;-webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.btrack{display:flex;align-items:center;width:max-content;animation:tick 58s linear infinite}
+.btrack>*{flex:none;margin-right:37px}
+.brands:hover .btrack{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.brands span{display:flex;align-items:center;gap:8px;font-weight:800;line-height:1.1}
+.oovo{width:65.66px;height:17.19px;overflow:hidden;position:relative}.oovo img{position:absolute;height:575.28%;left:-25%;top:-249.44%;width:150.59%;max-width:none}
+@media(max-width:900px){.hrow{flex-direction:column}.hside{width:100%}.hero-media{height:900px}.hero-body{margin-top:-480px}}
+/* full-screen video hero */
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:120px 0 64px}
+.hero-media{position:absolute;inset:0;height:auto;background:#000;-webkit-mask:linear-gradient(#000 90%,#0000);mask:linear-gradient(#000 90%,#0000)}
+.hero-media .reel{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;transform:none;-webkit-mask:none;mask:none;background:#000}
+.hero-media .reel video{object-position:50% 50%;filter:brightness(.8);transform:translateY(0) scale(1);transform-origin:50% 0;transition:filter 1.2s ease,transform 1.4s cubic-bezier(.4,0,.2,1)}
+.hero-media .reel::after{background:linear-gradient(#000000d9 0,#0000 20%),radial-gradient(120% 90% at 50% 40%,#0000 60%,#00000073);transition:opacity 1.2s}
+.hero-media .soft{-webkit-mask:linear-gradient(#0000 50%,#000 72%);mask:linear-gradient(#0000 50%,#000 72%);transition:opacity 1.2s}
+.hero-media .tone{left:0;right:0;width:auto;transform:none;height:55%;z-index:2;mix-blend-mode:normal;background:linear-gradient(#2a0a3100 0,#2a0a3166 25%,#5c2066b3 55%,#8f3fa0d9 82%,#a050b0e6 100%);transition:opacity 1.2s,height 1.2s}
+.hero-media::before,.hero-media::after{top:45%;height:60%;z-index:3}
+.hero-body{margin-top:0}
+/* face scenes: lift the video, brighten it, ease the overlays */
+.hero.face .hero-media .reel video{filter:brightness(1.3) contrast(1.08);transform:translateY(-14%) scale(1.04)}
+.hero.face .hero-media .reel::after{opacity:.45}
+.hero.face .hero-media .soft{opacity:.35}
+.hero.face .hero-media .tone{height:42%}
+@media(max-width:900px){.hero{padding:104px 0 48px}.hero-media{height:auto}.hero-body{margin-top:0}.hero-media .reel{top:0;width:100%;transform:none;border-radius:0}.hero-media .reel video{object-position:38% 50%}.hero.face .hero-media .reel video{filter:brightness(1.1) contrast(1.05);transform:translateY(-22%) scale(1.04)}.hero.face .hero-media .soft{opacity:1}.hero.face .hero-media .tone{height:60%}}
+</style>
+<section class="hero" id="home">
+  <div class="hero-media">
+    <div class="reel" aria-hidden="true"><video id="heroReel" autoplay muted loop playsinline preload="auto" poster="img/hero-poster.jpg"><source src="img/hero-loop.mp4" type="video/mp4"></video></div><div class="soft"></div><div class="tone"></div>
+  </div>
+  <div class="hero-body">
+    <div class="wrap" style="position:relative">
+      <div style="position:relative">
+        <div class="badge rv"><img src="img/i_badge.png" width="24" height="26" alt=""><span>Worked <span class="w">with</span> 34+ <span class="g">Project</span></span></div>
+        <div class="hrow">
+          <h1 class="rv">Bringing Your Business Vision to Life Online</h1>
+          <div class="hside rv">
+            <p>I combine my UI/UX design skills with a working knowledge of web development to help clients reach their business goals.</p>
+            <a class="btn-w" href="#portfolio">View My Work <img src="img/i_arrow.png" width="16" height="16" alt=""></a>
+          </div>
+        </div>
+        <div class="worked rv">
+          <div class="t"><img src="img/i_work.png" width="16" height="16" alt="">We worked with</div>
+          <div class="ln">
+            <span class="hr"></span>
+            <div class="brands"><div class="btrack" id="btrack">
+              <span style="font-size:16px;line-height:24px"><img src="img/i_creat.png" width="33" height="33" alt="" style="object-fit:cover">CREATIQUO</span>
+              <span style="font-size:16px;line-height:24px;gap:8px"><img src="img/i_magic.png" width="19" height="22" alt="">MAGICINFO</span>
+              <img src="img/i_oovo.png" width="69" height="22" alt="Oovo"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<style>
+.work{position:relative;padding-top:148px;overflow:hidden}
+
+.work .kick{color:#fadaff;font-size:16px;line-height:1.1;margin:0 0 32px}
+.work h2{margin:0;font-weight:400;font-size:clamp(32px,3.75vw,48px);line-height:1.4;max-width:634px}
+.r0{position:relative;display:flex;gap:21px;margin-top:26px;padding-left:max(calc(50% + 20px),20px);z-index:1}
+.r0 .halo{position:absolute;left:calc(50% - 220px);top:-149px;width:444px;height:356px;pointer-events:none}
+.r0 .halo{background:radial-gradient(closest-side,#ea00ee66,#ea00ee1f 55%,transparent);transform:scale(1.7)}
+.shot{flex:none;border-radius:8px;overflow:hidden;position:relative;background:#111}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.06)}
+.shot{cursor:zoom-in}.shot::after{content:"View full page";position:absolute;left:50%;bottom:16px;transform:translate(-50%,8px);background:#fff;color:#000;font:600 12px/1 var(--geist);letter-spacing:.4px;padding:10px 16px;border-radius:30px;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap}.shot:hover::after,.shot:focus-visible::after{opacity:1;transform:translate(-50%,0)}.shot::before{content:"";position:absolute;inset:0;background:linear-gradient(#0000 55%,#05000599);opacity:0;transition:opacity .3s;z-index:1;pointer-events:none}.shot:hover::before{opacity:1}.shot::after{z-index:2}.foot .shot::after,.foot .shot::before{display:none}
+.lb{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:clamp(16px,4vw,56px);background:#050005e6;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;cursor:zoom-out}
+.lb.open{opacity:1;visibility:visible}
+.lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 30px 90px #ea00ee40;transform:scale(.92);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.lb.open img{transform:none}
+.lb button{position:absolute;top:20px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid #cacaca;background:#05000599;color:#fff;font-size:22px;line-height:1;cursor:pointer;transition:background .3s,color .3s}
+.lb button:hover{background:#fff;color:#000}
+.r0 .shot{width:360px;height:221px}
+.r0v{overflow:hidden;flex:1;-webkit-mask:linear-gradient(90deg,transparent,#000 14%);mask:linear-gradient(90deg,transparent,#000 14%)}
+.r0v .track{display:flex;gap:21px;width:max-content;animation:mq 80s linear infinite reverse}
+.r0v:hover .track{animation-play-state:paused}
+.mq{overflow:hidden;margin-top:16px;position:relative;z-index:1}
+.mq .track{display:flex;gap:21px;width:max-content;animation:mq 190s linear infinite}
+.mq.rev .track{animation-direction:reverse}
+.mq:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 10.5px))}}
+.mq .shot{width:357px;height:264px}.mq .shot.wide{width:378px}
+.r3{display:flex;gap:15px;margin-top:21px;padding-left:max(calc(50% + 55px),20px);position:relative;z-index:1}
+.r3 .shot{width:256px;height:189px;border-radius:6px}
+.r3v{overflow:hidden;flex:1;-webkit-mask:linear-gradient(90deg,transparent,#000 14%);mask:linear-gradient(90deg,transparent,#000 14%)}
+.r3v .track{display:flex;gap:15px;width:max-content;animation:mq3 40s linear infinite reverse}
+.r3v:hover .track{animation-play-state:paused}
+@keyframes mq3{to{transform:translateX(calc(-50% - 7.5px))}}
+.work .glow.a{left:-1150px;top:-850px;opacity:1.5}
+.work .glow.b{left:-1300px;top:300px;opacity:.7}
+@media(max-width:700px){.r0{padding-left:20px}.r3{padding-left:20px}.r0 .shot{width:280px;height:172px}.mq .shot{width:280px;height:207px}.mq .shot.wide{width:296px}}
+</style>
+<section class="work" id="portfolio">
+  <div class="glow a"></div><div class="glow b"></div>
+  <div class="wrap" style="position:relative;z-index:1">
+    <h2 class="rv">Recent Work That Turns Visitors Into Customers</h2>
+  </div>
+  <div class="r0">
+    <div class="halo"></div>
+    <div class="r0v rv"><div class="track" id="r0t"><div class="shot"><img src="img/w17.jpg" alt="Barber shop website"></div><div class="shot" style="width:239px"><img src="img/w26.jpg" alt="Dental care website"></div></div></div>
+  </div>
+  <div class="mq" style="margin-left:-55px"><div class="track" id="mq1"></div></div>
+  <div class="mq rev" style="margin-left:-201px"><div class="track" id="mq2"></div></div>
+  <div class="r3"><div class="r3v rv"><div class="track" id="r3t"><div class="shot"><img src="img/f1_0.jpg" alt="Project preview"></div><div class="shot"><img src="img/f1_4.jpg" alt="Project preview"></div><div class="shot"><img src="img/f1_3.jpg" alt="Project preview"></div><div class="shot"><img src="img/r1_1.jpg" alt="Project preview"></div></div></div></div>
+</section>
+
+<!-- ABOUT -->
+<style>
+.about{position:relative;padding-top:clamp(60px,8vw,113px)}
+.about .glow{right:-1050px;top:-150px}
+.ab{display:flex;gap:90px;align-items:flex-end;justify-content:flex-end;position:relative;z-index:1}
+.ab-l{width:431px;flex:none;display:flex;flex-direction:column;gap:32px}
+.photo{height:518px;border:1px solid #606060;border-radius:8px;overflow:hidden;position:relative}
+.photo img{position:absolute;width:100%;height:110.94%;top:-10.96%;object-fit:cover}
+.follow{border-bottom:1px solid #fff;padding-bottom:16px;display:flex;flex-direction:column;gap:24px}
+.follow p{margin:0;color:var(--pink);font-size:12px;line-height:19.2px;letter-spacing:.8px;text-transform:uppercase}
+.soc{display:flex;gap:21.75px;align-items:center;height:29px}
+.soc img{display:block}.soc a{display:block;position:relative;transition:transform .3s,opacity .3s}.soc a:hover{transform:translateY(-3px);opacity:.75}
+.ic-be{width:38.06px;height:29px}
+.ic-be i{position:absolute;inset:10% 2.81% 9.97% 0;-webkit-mask:var(--m) no-repeat 0 -2.9px/37.458px 29px;mask:var(--m) no-repeat 0 -2.9px/37.458px 29px}
+.ic-fb{width:28.09px;height:28.09px}
+.ic-fb i{position:absolute;inset:0;-webkit-mask:var(--m) no-repeat 0 0/28.09px 28.09px;mask:var(--m) no-repeat 0 0/28.09px 28.09px}
+.soc i img{width:100%;height:100%}
+.ab-r{width:599px;display:flex;flex-direction:column;gap:48px}
+.ab-r .k{color:var(--pink);font-size:16px;line-height:1.1;margin:0 0 32px}
+.ab-r h2{margin:0;font-weight:400;font-size:clamp(34px,3.75vw,48px);line-height:1.1}
+.ab-r .copy{display:flex;flex-direction:column;gap:32px;color:var(--mute);font-size:20px;line-height:1.5}.ab-r .copy p{margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:40px;row-gap:40px;margin-top:64px;max-width:none;padding-top:40px;border-top:1px solid #ffffff1a;position:relative;z-index:1}
+.stats b{display:block;font-size:36px;line-height:36px;font-weight:400}.stats b.h{font-weight:800}
+.stats span{display:block;margin-top:8px;color:#ffffff99;font-size:18px;line-height:25.2px}
+@media(max-width:1000px){.ab{flex-direction:column;align-items:stretch}.ab-l,.ab-r{width:100%}.ab-l{max-width:431px}.ab-r .copy{font-size:18px}.stats{grid-template-columns:1fr 1fr;column-gap:24px}}
+@media(max-width:500px){.photo{height:420px}.stats{grid-template-columns:1fr}}
+</style>
+<section class="about" id="about">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="ab">
+      <div class="ab-l">
+        <div class="photo rv"><img src="img/photo.jpg" alt="Ashik Rahman"></div>
+        <div class="follow rv">
+          <p>Follow me</p>
+          <div class="soc">
+            <a href="https://www.behance.net/mdashikrahman3" target="_blank" rel="noopener" aria-label="Behance"><img src="img/i_be.png" width="38" height="29" alt=""></a>
+            <a href="#" aria-label="Facebook"><img src="img/i_fb.png" width="28" height="29" alt=""></a>
+            <a href="https://www.linkedin.com/in/md-ashikur-rahman-24aa96449" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/i_in.png" width="30" height="29" alt=""></a>
+          </div>
+        </div>
+      </div>
+      <div class="ab-r">
+        <div class="rv"><p class="k">About me?</p><h2>Hello! I’m Ashik Rahman</h2></div>
+        <div class="copy rv">
+          <p>I've always been drawn to websites that feel effortless to use, and that curiosity led me into UI/UX design. I started with small freelance projects for local businesses and quickly learned that a good website does more than look nice. It helps people find what they need and gives them a reason to act.</p>
+          <p>Since 2026, I've worked as a project-based UI/UX designer with Oovo Studio and as a design intern at Creatiqo. I plan everything carefully in Figma, from user flows to the final interface. My understanding of web development helps me create designs that are practical for developers to build.</p>
+          <p>Today, I'm based in Finland, and I focus on clean, user-friendly websites that help businesses build trust and turn visitors into customers.</p>
+        </div>
+      </div>
+    </div>
+    <div class="stats rv">
+      <div><b class="h" data-n="30" data-s="+">30+</b><span>Total Project</span></div>
+      <div><b>5-10%</b><span>Average increase in conversion rate</span></div>
+      <div><b>1.5+</b><span>Years of experience</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<style>
+.why{position:relative;padding-top:clamp(90px,13vw,168px)}
+.why .head{text-align:center;max-width:420px;margin:0 auto 64px}
+.why .head p{margin:0 0 24px;color:var(--pink);letter-spacing:.8px;line-height:19.2px}
+.why .head h2{margin:0;font-weight:400;font-size:clamp(34px,3.75vw,48px);line-height:1.2}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:840px;margin:0 auto;align-items:start}
+.card{border:2px solid var(--line);border-radius:8px;padding:32px;display:flex;flex-direction:column;gap:26px;background:#05000580;transition:border-color .4s,transform .4s}
+.card.me{border-color:#ffffff26;background:linear-gradient(160deg,#ea00ee14,#05000580 55%)}
+.card:hover{transform:translateY(-4px);border-color:#f19afe55}
+.av{width:70px;height:70px;border-radius:127px;overflow:hidden;position:relative;background:#ffffff26}
+.av i{position:absolute;border-radius:127px;background:#ffffff26}
+.av.me img{width:100%;height:100%;object-fit:cover}
+.card h3{margin:0 0 16px;font-weight:400;font-size:16px;line-height:28px}
+.card .sub{margin:0;color:#ffffff99;font-size:12px;line-height:22.4px}
+.card ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.card li{display:flex;gap:12px;align-items:flex-start;color:#ffffffcc;font-size:12px;line-height:22.4px}
+.card li .ic{flex:none;width:20px;height:20px;position:relative}
+.card li .ic img{position:absolute;inset:0;width:100%;height:100%}
+.card li .ic img.v{inset:27.38% 20.21% 25.45% 22.45%;width:auto;height:auto}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="head rv"><p>Quality Over Compromise</p><h2>Why Professional Design Matters</h2></div>
+    <div class="cards">
+      <article class="card rv">
+        <div class="av" style="transform:rotate(-1deg)"><i style="left:20px;top:9px;width:30px;height:30px"></i><i style="left:8px;top:43px;width:54px;height:54px"></i></div>
+        <div><h3>Avg Guy from Fiverr</h3><p class="sub">How typical Fiverr web designers compare to premium design services</p></div>
+        <ul id="badList"></ul>
+      </article>
+      <article class="card me rv">
+        <div class="av me"><img src="img/avatar.jpg" alt="Ashik Rahman"></div>
+        <div><h3>Md Ashikur Rahman</h3><p class="sub">I’m not your average Fiverr freelancer. My goal is to provide as much value as possible to you.</p></div>
+        <ul id="goodList"></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<style>
+.faq{position:relative;padding-top:clamp(90px,13vw,229px)}
+.faq .glow{right:-1150px;top:250px}
+.fq{display:flex;gap:157.5px;justify-content:center;position:relative;z-index:1}
+.fq-l{flex:1 1 590px;max-width:516px}
+.fq-l .k{color:var(--pink);letter-spacing:.7px;line-height:16.8px;margin:0 0 21px}
+.fq-l h2{margin:0 0 42px;font-weight:400;font-size:clamp(34px,3.75vw,48px);line-height:1.1;color:#e3e3e3}
+.qa{border-bottom:1.75px solid var(--line)}.qa:last-child{border-bottom:0}
+.qa button{all:unset;cursor:pointer;display:flex;width:100%;justify-content:space-between;align-items:center;gap:30px;padding:28px 0;color:#ffffffe6;font-size:14px;line-height:17.5px;box-sizing:border-box}
+.qa button:focus-visible{outline:2px solid var(--pink);outline-offset:4px}
+.pm{flex:none;width:15.75px;height:15.75px;position:relative;opacity:.8}
+.pm::before,.pm::after{content:"";position:absolute;left:0;top:7px;width:15.75px;height:1.75px;background:#fff;transition:transform .35s}
+.pm::after{transform:rotate(90deg)}.qa.open .pm::after{transform:rotate(180deg)}
+.qa .ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.qa.open .ans{grid-template-rows:1fr}
+.qa .ans>div{overflow:hidden}
+.qa .ans p{margin:0 0 28px;color:#ffffff99;font-size:13px;line-height:23.8px}
+.fq-r{flex:none;width:446.25px;height:578.375px;position:relative}
+.fq-r img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(75% 70% at 55% 50%,#000 70%,transparent);mask:radial-gradient(75% 70% at 55% 50%,#000 70%,transparent);animation:bob 8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@media(max-width:1000px){.fq{flex-direction:column;align-items:center;gap:60px}.fq-l{max-width:none;width:100%}}
+@media(max-width:480px){.fq-r{width:100%;height:auto;aspect-ratio:446/578}}
+</style>
+<section class="faq" id="faq">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="fq">
+      <div class="fq-l">
+        <p class="k rv">Frequently Ask Question</p>
+        <h2 class="rv">Your Questions,<br>My Answers</h2>
+        <div id="qas" class="rv"></div>
+      </div>
+      <div class="fq-r rv"><img src="img/faqimg.jpg" alt="Abstract artwork collage"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<style>
+.contact{position:relative;padding-top:clamp(90px,11vw,149px)}
+.contact .glow{left:-1250px;top:500px}
+.ct{display:flex;gap:110px;position:relative;z-index:1}
+.ct>div{flex:1 1 505px}
+.ct h2{margin:0 0 100px;font-weight:400;font-size:clamp(34px,3.75vw,48px);line-height:1.2}
+form{display:flex;flex-direction:column;gap:48px;padding:0 12px}
+label{display:flex;flex-direction:column;gap:16px;color:var(--pink);font-size:12px;line-height:19.2px;letter-spacing:.8px;text-transform:uppercase}
+.fld{width:100%;max-width:481px;background:transparent;border:2px solid #ffffff2e;border-radius:8px;padding:18px 20px;color:#fff;font:16px/19.2px var(--av);letter-spacing:0;text-transform:none;transition:border-color .3s,background .3s}
+.fld::placeholder{color:#ffffff7d}
+.fld:focus{outline:none;border-color:var(--pink);background:#ffffff08}
+textarea.fld{min-height:180px;resize:vertical}
+.btn-g{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:52px;padding:0 36px;border-radius:26px;background:linear-gradient(167.6deg,#ba0ab7 44.7%,#8405a4 99.5%);font:700 12px/12px var(--av);align-self:flex-start;transition:transform .3s,box-shadow .3s}
+.btn-g:hover{transform:translateY(-2px);box-shadow:0 12px 34px #ba0ab780}.btn-g:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+.sent{color:#36ec1d;font-size:14px;margin:-24px 0 0;min-height:20px}
+.ct-r{padding-top:151px;display:flex;flex-direction:column;gap:80px;max-width:585px}
+.ct-r h3{margin:0 0 24px;font-weight:400;font-size:28px;line-height:44.8px}
+.ct-r p.lead{margin:0 0 40px;color:#ffffff80;font-size:20px;line-height:28px;max-width:518px}
+.btn-p{display:inline-flex;align-items:center;height:45px;padding:0 52px;border-radius:8px;background:#cb00e9;font-weight:800;font-size:12px;transition:background .3s,transform .3s}
+.btn-p:hover{background:#e21bff;transform:translateY(-2px)}
+@media(max-width:900px){.ct{flex-direction:column-reverse;gap:60px}.ct-r{padding-top:0}.ct h2{margin-bottom:48px}form{padding:0}}
+</style>
+<section class="contact" id="contact">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="ct">
+      <div>
+        <h2 class="rv">Say hello to me</h2>
+        <form id="form" class="rv" novalidate>
+          <label>Message<textarea class="fld" name="message" placeholder="Write your message here..." required></textarea></label>
+          <label>Name<input class="fld" name="name" placeholder="eg. John Carter" required></label>
+          <label>Current Site<input class="fld" name="site" placeholder="eg. www.example.com"></label>
+          <label>Email<input class="fld" type="email" name="email" placeholder="eg. hello@yourcompany.com" required style="max-width:493px"></label>
+          <label>Phone<input class="fld" type="tel" name="phone" placeholder="eg. XXX XXX XXXX"></label>
+          <button class="btn-g" type="submit">Reach Out <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.4"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5"/></svg></button>
+          <p class="sent" id="sent" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="ct-r">
+        <div class="rv">
+          <h3>I’m Here to help</h3>
+          <p class="lead">Whether you have a project in mind or just want to explore possibilities, I'm ready to discuss how we can elevate your digital presence. Let's create something remarkable together.</p>
+          <a class="btn-p" href="#contact">Schedule a Call</a>
+        </div>
+        <div class="follow rv">
+          <p>Follow me</p>
+          <div class="soc">
+            <a href="https://www.behance.net/mdashikrahman3" target="_blank" rel="noopener" aria-label="Behance"><img src="img/i_be.png" width="38" height="29" alt=""></a>
+            <a href="#" aria-label="Facebook"><img src="img/i_fb.png" width="28" height="29" alt=""></a>
+            <a href="https://www.linkedin.com/in/md-ashikur-rahman-24aa96449" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="img/i_in.png" width="30" height="29" alt=""></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<style>
+.cta-sec{padding-top:clamp(90px,10vw,155px)}
+.ctab{position:relative;overflow:hidden;border-radius:16px;padding:48px;min-height:371px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;background:linear-gradient(170.2deg,#ba06b7 46.8%,#8205a2 70.7%,#c20cff 99%)}
+.pill{background:#0000001f;border-radius:40px;padding:4px 12px;font:600 14px/1.7 var(--geist);color:#e9f0fe}
+.ctab h2{margin:16px 0 24px;font-weight:400;font-size:clamp(32px,3.75vw,48px);line-height:1.1;max-width:716px;text-wrap:balance}
+.ctab .s{margin:0;font:400 16px/1.7 var(--geist);color:#e9f0fe}
+.btn-l{background:#e9f0fe;color:#001f5a;border-radius:56px;padding:12px 32px;font:600 16px/1.7 var(--geist);transition:transform .3s,box-shadow .3s;position:relative;z-index:1}
+.btn-l:hover{transform:scale(1.04);box-shadow:0 10px 30px #0004}
+.gc{position:absolute;background:#fff;border-radius:30px;padding:21px 20px;display:flex;gap:12px;align-items:center;text-align:left;pointer-events:none;animation:drift 9s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(-10px,8px)}}
+.gc .ring{position:relative;width:66px;height:66px;flex:none;border-radius:50%;background:conic-gradient(#ba06b7 0 92%,#eee 0);-webkit-mask:radial-gradient(#0000 26px,#000 27px);}
+.gc .ring b{position:absolute;left:15.9px;top:21px;font:600 17.1px/1.7 var(--geist);color:#000;letter-spacing:-.34px}
+.gc .tx{width:127px;display:flex;flex-direction:column;gap:7px;font-family:var(--geist)}
+.gc .t1{color:#4a4a4a;font-size:14px;font-weight:500;letter-spacing:-.28px;line-height:1.2}
+.gc .t2{color:#8e8e8e;font-size:10px}
+.gc .t3{display:flex;gap:4px;align-items:center;font-size:10px;color:#8e8e8e}.gc .t3 em{font-style:normal;color:#1d9965;font-weight:600;display:flex;align-items:center}
+.ctab .blurimg{position:absolute;left:12px;top:222px;width:321px;height:146px;opacity:.2;filter:blur(13px);object-fit:cover}
+@media(max-width:700px){.ctab{padding:48px 22px}.gc{display:none}}
+</style>
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="ctab rv">
+      
+      <div class="gc" id="gc1" style="left:1105px;top:24px;opacity:.47;filter:blur(11.55px)"></div>
+      <div class="gc" id="gc2" style="left:904px;top:347px;opacity:.36;filter:blur(10px);animation-delay:-3s"></div>
+      <div class="gc" id="gc3" style="left:-74px;top:-71px;opacity:.24;filter:blur(10px);animation-delay:-6s"></div>
+      <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center">
+        <span class="pill">Ready When You Are</span>
+        <h2>Let's Build Your Next Digital Success Story</h2>
+        <p class="s">Websites that look premium, load fast and turn visitors into customers.</p>
+      </div>
+      <a class="btn-l" href="#contact">Transform Your Business</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<style>
+.foot{position:relative;margin-top:238px;height:492px;overflow:hidden}.foot .frow.a{position:relative;z-index:3}
+.foot .fglow{position:absolute;left:50%;transform:translateX(-50%);top:41px;width:2425.69px;height:534px;pointer-events:none}
+.foot .fglow{background:radial-gradient(50% 60% at 50% 100%,#b41bc0 0,#9a1fae 45%,#3a0742 75%,transparent)}.frow{z-index:1}.glass{position:absolute;left:0;right:0;bottom:0;height:329px;background:linear-gradient(rgba(170,40,185,.18) 0,rgba(165,36,178,.38) 22%,rgba(160,34,172,.78) 50%,#a024ad 72%,#9a26a8);display:flex;align-items:flex-end;z-index:2}
+.glass::before,.glass::after{content:"";position:absolute;inset:0;pointer-events:none}
+.glass::before{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);-webkit-mask:linear-gradient(#0000,#000 35%,#000 60%,#0000 80%);mask:linear-gradient(#0000,#000 35%,#000 60%,#0000 80%)}
+.glass::after{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);-webkit-mask:linear-gradient(#0000 40%,#000 75%);mask:linear-gradient(#0000 40%,#000 75%)}
+.glass .wrap{position:relative;z-index:1}
+.frow{overflow:hidden;position:relative;margin-left:-5px}
+.frow .track{display:flex;width:max-content;animation:mq 156s linear infinite}
+.frow.a .track{gap:9px}.frow.b{margin-top:15px}.frow.b .track{gap:15px;animation-direction:reverse;animation-duration:189s}
+.frow.a .shot{width:218.2px;height:162.2px;border-radius:13.26px}
+.frow.b .shot{width:362px;height:269px;border-radius:22px}
+.glass .wrap{display:flex;justify-content:space-between;gap:16px 40px;flex-wrap:wrap;padding-bottom:32px;font-weight:500;font-size:12px;line-height:14.4px;letter-spacing:1.4px;text-transform:uppercase;color:#ffffffe6}
+</style>
+<footer class="foot">
+  <div class="fglow"></div>
+  <div class="frow a"><div class="track" id="f1"></div></div>
+  <div class="frow b"><div class="track" id="f2"></div></div>
+  <div class="glass">
+    <div class="wrap"><span>Designed by Md Ashikur Rahman</span><span>Copyright © 2026. All rights reserved by Web Tech</span></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Project preview"><button type="button" aria-label="Close">×</button><img alt=""></div>
+<script>
+{
+const A='img/';
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+const lbClose=()=>{lb.classList.remove('open');document.body.style.overflow=''};
+document.addEventListener('click',e=>{const s=e.target.closest('.shot');if(s&&!lb.contains(s)){const im=s.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('open');document.body.style.overflow='hidden';lb.querySelector('button').focus();return}if(lb.classList.contains('open')&&lb.contains(e.target))lbClose()});
+addEventListener('keydown',e=>{if(e.key==='Escape')lbClose()});
+const bt=document.getElementById('btrack');bt.innerHTML=bt.innerHTML.repeat(4);
+const r0t=document.getElementById('r0t');r0t.innerHTML=r0t.innerHTML.repeat(4);
+const r3t=document.getElementById('r3t');r3t.innerHTML=r3t.innerHTML.repeat(4);
+const shot=(f,c='')=>`<div class="shot ${c}"><img src="${A}${f}" alt="Project preview" loading="lazy"></div>`;
+const loop=(id,items)=>{document.getElementById(id).innerHTML=items.map(([f,c])=>shot(f,c)).join('').repeat(4)};
+loop('mq1',[['r1_0.jpg'],['r1_1.jpg'],['r1_2.jpg'],['f1_1.jpg'],['f1_0.jpg']]);
+loop('mq2',[['r2_1.jpg','wide'],['r2_2.jpg'],['f1_2.jpg'],['f1_3.jpg'],['f1_4.jpg']]);
+loop('f1',[['f1_0.jpg'],['f1_1.jpg'],['f1_2.jpg'],['f1_3.jpg'],['f1_4.jpg'],['w17.jpg'],['r1_1.jpg']]);
+loop('f2',[['f1_1.jpg'],['r1_0.jpg'],['w26.jpg'],['w17.jpg'],['f1_4.jpg']]);
+
+const bad=['Depends on Generic Templates','WordPress Template Guy','Quantity Over Quality','Poor Performance, Low Conversions &amp; Bad UX',"Doesn't follow best practices and depends on plugins for everything",'Website loads slow','Only customizes themes, spending less than <b>4 - 6 hours</b> per project.','No Value for Money'];
+const good=['UX/UI Designer','Front-end Developer','Pixel-perfect, high-quality design','Optimized for Conversions &amp; User Engagement','Built with Modern Technology &amp; Best Practices','Website loads Super <i>FAST!</i>','Meticulously designs websites, dedicating <b>20 - 30 Hours</b> per project','Offers Premium services at an affordable rate'];
+document.getElementById('badList').innerHTML=bad.map(t=>`<li><span class="ic"><img src="${A}i_x.png" alt=""></span><span>${t}</span></li>`).join('');
+document.getElementById('goodList').innerHTML=good.map((t,i)=>`<li><span class="ic"><img src="${A}i_chk.png" alt=""></span><span>${t}</span></li>`).join('');
+
+const faqs=[
+['How much will my website cost?','I’d love to discuss your project to understand your exact requirements. Since every website is unique, I can’t provide a fixed price upfront. Let’s hop on a quick call to go over the details. That said, my services typically start at Only $800 for a basic website.'],
+['How long will it take to build my website?','It depends on the number of pages and how much content is ready. After our first call I’ll share a clear timeline with milestones, so you always know what happens next.'],
+['Do I offer a Money Back Guarantee?','Let’s talk it through on our call. I share the design in stages and revise based on your feedback, so you see and approve the direction before the project moves forward.'],
+['Do I need coding knowledge to manage my site?','No. The site is set up so you can update text and images yourself, and I’ll walk you through how to do it before handover.'],
+['Do you provide content or text for the web pages?','I can help shape your page structure and headlines so the content guides visitors to act. Tell me what you already have and we’ll plan the rest together.']];
+const qas=document.getElementById('qas');
+qas.innerHTML=faqs.map(([q,a],i)=>`<div class="qa${i===0?' open':''}"><button aria-expanded="${i===0}" aria-controls="ans${i}">${q}<span class="pm"></span></button><div class="ans" id="ans${i}"><div><p>${a}</p></div></div></div>`).join('');
+qas.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const it=b.parentElement,o=!it.classList.contains('open');qas.querySelectorAll('.qa').forEach(x=>{x.classList.remove('open');x.firstElementChild.setAttribute('aria-expanded','false')});if(o){it.classList.add('open');b.setAttribute('aria-expanded','true')}});
+
+const gc=`<div class="ring"><b>92%</b></div><div class="tx"><span class="t1">Training completion</span><span class="t2">Excellent progress!</span><span style="height:1px;background:#e5e5e5"></span><span class="t3"><em>↑ 12%</em>this month</span></div>`;
+['gc1','gc2','gc3'].forEach(id=>document.getElementById(id).innerHTML=gc);
+
+const nav=document.getElementById('nav'),links=document.getElementById('links');
+const onS=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+document.getElementById('burger').addEventListener('click',()=>links.classList.toggle('open'));
+links.addEventListener('click',e=>{if(e.target.tagName==='A')links.classList.remove('open')});
+
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+
+const form=document.getElementById('form'),sent=document.getElementById('sent');
+form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);if(!d.get('message')||!d.get('name')||!/\S+@\S+\.\S+/.test(d.get('email')||'')){sent.style.color='#f19afe';sent.textContent='Please add your message, name and a valid email.';return}sent.style.color='#36ec1d';sent.textContent='Thanks! This demo form is not connected yet, so nothing was sent.';form.reset()});
+document.querySelectorAll('.shot').forEach(s=>{s.tabIndex=0;s.setAttribute('role','button')});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('shot'))e.target.click()});
+}
+</script>
+<script>(function(){var v=document.getElementById("heroReel");if(!v)return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){v.removeAttribute("autoplay");v.pause();return}var hero=document.getElementById("home");(function fc(){var t=v.currentTime;hero.classList.toggle("face",t<3.85||t>16.15);requestAnimationFrame(fc)})();var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});if("IntersectionObserver"in window){new IntersectionObserver(function(e){e[0].isIntersecting?v.play().catch(function(){}):v.pause()}).observe(v)}})();</script>
+</body>
+</html>
