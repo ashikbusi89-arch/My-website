@@ -363,7 +363,7 @@ textarea.fld{min-height:180px;resize:vertical}
     <div class="ct">
       <div>
         <h2 class="rv">Say hello to me</h2>
-        <form id="form" class="rv" novalidate>
+        <form id="form" class="rv" novalidate><input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
           <label>Message<textarea class="fld" name="message" placeholder="Write your message here..." required></textarea></label>
           <label>Name<input class="fld" name="name" placeholder="eg. John Carter" required></label>
           <label>Current Site<input class="fld" name="site" placeholder="eg. www.example.com"></label>
@@ -499,7 +499,15 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
 
 const form=document.getElementById('form'),sent=document.getElementById('sent');
-form.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(form);if(!d.get('message')||!d.get('name')||!/\S+@\S+\.\S+/.test(d.get('email')||'')){sent.style.color='#f19afe';sent.textContent='Please add your message, name and a valid email.';return}sent.style.color='#36ec1d';sent.textContent='Thanks! This demo form is not connected yet, so nothing was sent.';form.reset()});
+form.addEventListener('submit',async e=>{e.preventDefault();const d=new FormData(form);
+if(d.get('_honey'))return;
+if(!d.get('message')||!d.get('name')||!/\S+@\S+\.\S+/.test(d.get('email')||'')){sent.style.color='#f19afe';sent.textContent='Please add your message, name and a valid email.';return}
+const btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.style.opacity=.6;sent.style.color='#ffffffb3';sent.textContent='Sending…';
+const body={name:d.get('name'),email:d.get('email'),phone:d.get('phone')||'—',current_site:d.get('site')||'—',message:d.get('message'),_subject:'New website enquiry from '+d.get('name'),_replyto:d.get('email'),_template:'table',_captcha:'false'};
+try{const r=await fetch('https://formsubmit.co/ajax/ashik.busi.89@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));
+if(r.ok&&String(j.success)!=='false'){sent.style.color='#36ec1d';sent.textContent='Thanks! Your message has been sent. I’ll get back to you soon.';form.reset()}else throw 0}
+catch(_){sent.style.color='#f19afe';sent.textContent='Sorry, your message could not be sent. Please try again or message me on Instagram.'}
+finally{btn.disabled=false;btn.style.opacity=''}});
 document.querySelectorAll('.shot').forEach(s=>{s.tabIndex=0;s.setAttribute('role','button')});document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList&&e.target.classList.contains('shot'))e.target.click()});
 }
 </script>
